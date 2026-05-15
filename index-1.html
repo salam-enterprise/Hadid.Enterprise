@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HADID — Boutique Islamique Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97e;
+      --gold-pale: #f5e4b0;
+      --dark: #0a0a0a;
+      --dark2: #111111;
+      --dark3: #1a1a1a;
+      --dark4: #242424;
+      --text: #e8e0d0;
+      --text-muted: #8a7d6a;
+      --accent: #2a1f0e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,10,0.97);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .nav-logo span {
+      display: block;
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+        linear-gradient(180deg, var(--dark) 0%, #0d0905 100%);
+    }
+
+    .hero-arabesque {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23c9a84c' d='M50 5 L55 35 L85 20 L65 45 L95 50 L65 55 L85 80 L55 65 L50 95 L45 65 L15 80 L35 55 L5 50 L35 45 L15 20 L45 35 Z'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: heroRotate 60s linear infinite;
+    }
+
+    @keyframes heroRotate {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .hero-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .hero-title-ar {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      color: var(--gold-pale);
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      max-width: 500px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .btn-gold:hover::before { transform: translateX(0); }
+    .btn-gold:hover { color: var(--dark); }
+    .btn-gold span { position: relative; z-index: 1; }
+
+    .hero-divider {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-header {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+    }
+
+    /* ─── PRODUCTS GRID ─── */
+    .products-section {
+      padding: 0 1.5rem 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--dark3);
+      border: 1px solid rgba(201,168,76,0.12);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.4s, transform 0.4s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      border-color: rgba(201,168,76,0.5);
+      transform: translateY(-4px);
+    }
+
+    .product-card.featured {
+      grid-column: span 2;
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    @media (max-width: 700px) {
+      .product-card.featured { grid-column: span 1; }
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--dark4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card.featured .product-image {
+      aspect-ratio: 16/7;
+    }
+
+    .product-image-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+
+    .product-emoji {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-category {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .product-name-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1rem;
+      color: var(--gold-pale);
+      margin-bottom: 0.8rem;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    .product-price span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--dark3);
+      border: 1px solid rgba(201,168,76,0.3);
+      max-width: 550px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+
+    .modal-overlay.active .modal { transform: translateY(0); }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--gold); }
+
+    .modal-emoji {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-title-ar {
+      font-family: 'Amiri', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-desc {
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: var(--dark4);
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .modal-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .qty-btn {
+      width: 32px; height: 32px;
+      background: none;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .qty-btn:hover { background: var(--gold); color: var(--dark); }
+    .qty-display { font-size: 1rem; color: var(--text); min-width: 20px; text-align: center; }
+
+    .paypal-btn {
+      width: 100%;
+      padding: 1rem;
+      background: #0070BA;
+      border: none;
+      color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .paypal-btn:hover { background: #005a9c; }
+
+    .paypal-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── ABOUT / VALUES ─── */
+    .values-section {
+      padding: 5rem 2rem;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+      text-align: center;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: 3rem auto 0;
+    }
+
+    .value-item {
+      padding: 1.5rem;
+    }
+
+    .value-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .value-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .value-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1rem;
+      color: var(--gold-pale);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .social-link:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ─── HALAL BANNER ─── */
+    .halal-banner {
+      background: var(--dark4);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 0.7rem 2rem;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ─── ORDER CONFIRMATION ─── */
+    .order-confirm {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .order-confirm.show { display: block; }
+    .order-confirm h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .order-confirm p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      Hadid
+      <span>Boutique Islamique</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#products">Produits</a></li>
+      <li><a href="#valeurs">Valeurs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HALAL BANNER -->
+  <div class="halal-banner">Dropshipping AliExpress &nbsp;·&nbsp; Livraison 10–20 jours &nbsp;·&nbsp; Paiement PayPal sécurisé</div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-arabesque"></div>
+    <p class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <h1 class="hero-title">HA<em>DID</em></h1>
+    <p class="hero-title-ar">حَدِيد</p>
+    <p class="hero-subtitle">Boutique de dropshipping islamique<br>Produits trouvés et sélectionnés sur <strong style="color:var(--gold)">AliExpress</strong><br>Livrés directement depuis le fournisseur</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-gold"><span>Découvrir la boutique</span></a>
+    </div>
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="section-header">
+      <p class="section-label">Notre Sélection</p>
+      <h2 class="section-title">Produits Premium</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="products-section">
+      <div class="products-grid">
+
+        <!-- FEATURED: Tapis technologique -->
+        <div class="product-card featured" onclick="openModal('tech-rug')">
+          <div class="product-badge">⭐ Produit Star</div>
+          <div class="product-image">
+            <div class="product-image-bg"></div>
+            <span class="product-emoji">🕌</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Innovation &amp; Foi</p>
+            <h3 class="product-name">Tapis de Prière Intelligent</h3>
+            <p class="product-name-ar">السجادة الذكية</p>
+            <p class="product-desc">Tapis trouvé sur AliExpress avec boussole Qibla intégrée et guide LED pour les postures de prière. On l'a sélectionné pour ses bonnes notes et son concept utile. Livraison directe depuis le fournisseur en 10–20 jours.</p>
+            <div class="product-footer">
+              <div class="product-price">89€ <span>/ pièce</span></div>
+              <a href="#" class="btn-gold" onclick="event.stopPropagation(); openModal('tech-rug')"><span>Commander</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tableau Sourates -->
+        <div class="product-card" onclick="openModal('tableau')">
+          <div class="product-image">
+            <div class="product-image-bg"></div>
+            <span class="product-emoji">🖼️</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Art Islamique</p>
+            <h3 class="product-name">Tableau Sourates Premium</h3>
+            <p class="product-name-ar">لوحة السور القرآنية</p>
+            <p class="product-desc">Tableau islamique sélectionné sur AliExpress. Impression calligraphie arabe sur toile avec cadre. Choix entre Al-Fatiha, Ayat Al-Kursi ou Shahada. Livraison directe en 10–20 jours.</p>
+            <div class="product-footer">
+              <div class="product-price">34€ <span>/ pièce</span></div>
+              <a href="#" class="btn-gold" onclick="event.stopPropagation(); openModal('tableau')"><span>Commander</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tapis classique -->
+        <div class="product-card" onclick="openModal('rug')">
+          <div class="product-image">
+            <div class="product-image-bg"></div>
+            <span class="product-emoji">🌙</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Prière</p>
+            <h3 class="product-name">Tapis de Prière Classique</h3>
+            <p class="product-name-ar">سجادة الصلاة</p>
+            <p class="product-desc">Tapis de prière sélectionné sur AliExpress avec bonnes évaluations. Motifs islamiques, antidérapant, plusieurs coloris disponibles. Livré directement depuis le fournisseur en 10–20 jours.</p>
+            <div class="product-footer">
+              <div class="product-price">24€ <span>/ pièce</span></div>
+              <a href="#" class="btn-gold" onclick="event.stopPropagation(); openModal('rug')"><span>Commander</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Siwak -->
+        <div class="product-card" onclick="openModal('siwak')">
+          <div class="product-image">
+            <div class="product-image-bg"></div>
+            <span class="product-emoji">🌿</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Sounnah</p>
+            <h3 class="product-name">Siwak Naturel Premium</h3>
+            <p class="product-name-ar">السواك الطبيعي</p>
+            <p class="product-desc">Pack de siwak naturel sélectionné sur AliExpress. Bâtons de Salvadora persica, bien notés par les acheteurs. On ne les a pas testés personnellement mais on a choisi les mieux évalués. Livraison en 10–20 jours.</p>
+            <div class="product-footer">
+              <div class="product-price">12€ <span>/ pack ×5</span></div>
+              <a href="#" class="btn-gold" onclick="event.stopPropagation(); openModal('siwak')"><span>Commander</span></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VALEURS -->
+  <section id="valeurs" class="values-section">
+    <div class="section-header" style="padding-top:0">
+      <p class="section-label">Notre Engagement</p>
+      <h2 class="section-title">Pourquoi Hadid ?</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-item">
+        <span class="value-icon">🕋</span>
+        <p class="value-title">Produits Halal</p>
+        <p class="value-text">On sélectionne uniquement des produits islamiques. Aucun article haram dans notre boutique.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">📦</span>
+        <p class="value-title">Dropshipping AliExpress</p>
+        <p class="value-text">Les produits viennent d'AliExpress et partent directement du fournisseur chez vous. Délai honnête : 10 à 20 jours.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">🔒</span>
+        <p class="value-title">Paiement Sécurisé</p>
+        <p class="value-text">100% sécurisé via PayPal. Protection acheteur garantie. En cas de litige, on est là.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">✅</span>
+        <p class="value-title">Sélection Sérieuse</p>
+        <p class="value-text">On vérifie les notes et avis de chaque produit avant de le mettre en vente. Pas de produit au hasard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-logo">HADID</div>
+    <p class="footer-ar">حَدِيد — La force du fer et de la foi</p>
+    <div class="footer-social">
+      <a href="https://instagram.com" class="social-link" target="_blank">📸 Instagram</a>
+      <a href="https://tiktok.com" class="social-link" target="_blank">🎵 TikTok</a>
+      <a href="https://youtube.com" class="social-link" target="_blank">▶️ YouTube</a>
+    </div>
+    <p class="footer-copy">© 2026 Hadid — Boutique Islamique Premium &nbsp;·&nbsp; Tous droits réservés</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span class="modal-emoji" id="modalEmoji"></span>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-title-ar" id="modalTitleAr"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-price-row">
+        <div class="modal-price" id="modalPrice"></div>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-display" id="qtyDisplay">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <div id="paypalContainer">
+        <button class="paypal-btn" onclick="payWithPayPal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c1.379 3.128.897 5.974-.803 8.183a9.25 9.25 0 0 1-.73.818c.82-.324 1.534-.807 2.13-1.498 1.497-1.74 1.704-4.244.01-6.962z"/></svg>
+          Payer avec PayPal
+        </button>
+        <p class="paypal-note">🔒 Paiement 100% sécurisé — Protection acheteur PayPal incluse</p>
+      </div>
+      <div class="order-confirm" id="orderConfirm">
+        <h3>✅ Commande reçue — JazakAllah Khayr !</h3>
+        <p>Vous allez être redirigé vers PayPal pour finaliser votre paiement sécurisé.<br/>Un email de confirmation vous sera envoyé après validation.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = {
+      'tech-rug': {
+        emoji: '🕌',
+        title: 'Tapis de Prière Intelligent',
+        titleAr: 'السجادة الذكية',
+        desc: 'Tapis sélectionné sur AliExpress avec boussole Qibla intégrée et LED guidant les postures de salat. On l\'a choisi parmi les produits les mieux notés dans cette catégorie. Le produit est expédié directement depuis le fournisseur — délai de livraison estimé : 10 à 20 jours. En cas de problème, on gère le litige pour vous.',
+        price: 89,
+        paypalId: 'HADID_TECH_RUG'
+      },
+      'tableau': {
+        emoji: '🖼️',
+        title: 'Tableau Sourates',
+        titleAr: 'لوحة السور القرآنية',
+        desc: 'Tableau islamique trouvé sur AliExpress avec de bonnes évaluations clients. Impression calligraphie arabe sur toile avec cadre inclus. Choix de sourate à préciser après commande (Al-Fatiha, Ayat Al-Kursi ou Shahada). Livraison directe fournisseur en 10–20 jours.',
+        price: 34,
+        paypalId: 'HADID_TABLEAU'
+      },
+      'rug': {
+        emoji: '🌙',
+        title: 'Tapis de Prière Classique',
+        titleAr: 'سجادة الصلاة',
+        desc: 'Tapis sélectionné sur AliExpress parmi les mieux notés. Motifs islamiques géométriques, antidérapant, plusieurs coloris. On ne stocke pas le produit — il est expédié directement par le fournisseur en 10–20 jours. Précisez la couleur souhaitée après commande.',
+        price: 24,
+        paypalId: 'HADID_RUG'
+      },
+      'siwak': {
+        emoji: '🌿',
+        title: 'Siwak Naturel',
+        titleAr: 'السواك الطبيعي',
+        desc: 'Pack de siwak sélectionné sur AliExpress parmi les vendeurs les mieux notés. Bâtons de Salvadora persica naturels. On n\'a pas testé le produit en personne mais on a vérifié les avis clients. Livraison directe fournisseur en 10–20 jours.',
+        price: 12,
+        paypalId: 'HADID_SIWAK'
+      }
+    };
+
+    let currentProduct = null;
+    let qty = 1;
+
+    // ⚠️ REMPLACE PAR TON EMAIL PAYPAL BUSINESS
+    const PAYPAL_EMAIL = 'TON-EMAIL-PAYPAL@gmail.com';
+
+    function openModal(id) {
+      const p = products[id];
+      currentProduct = id;
+      qty = 1;
+      document.getElementById('qtyDisplay').textContent = 1;
+      document.getElementById('modalEmoji').textContent = p.emoji;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalTitleAr').textContent = p.titleAr;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalPrice').textContent = p.price + '€';
+      document.getElementById('paypalContainer').style.display = 'block';
+      document.getElementById('orderConfirm').classList.remove('show');
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('qtyDisplay').textContent = qty;
+    }
+
+    function payWithPayPal() {
+      const p = products[currentProduct];
+      const total = (p.price * qty).toFixed(2);
+      const item = p.title + (qty > 1 ? ' x' + qty : '');
+
+      // Construit l'URL PayPal de paiement direct
+      const paypalURL = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(item)}&amount=${total}&currency_code=EUR&return=https://hadid.vercel.app/merci`;
+
+      document.getElementById('paypalContainer').style.display = 'none';
+      document.getElementById('orderConfirm').classList.add('show');
+
+      setTimeout(() => {
+        window.open(paypalURL, '_blank');
+      }, 1500);
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
